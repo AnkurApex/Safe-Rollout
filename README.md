@@ -8,8 +8,6 @@ https://github.com/user-attachments/assets/d58d44cc-7f3d-40d9-aefd-71f19ea4575d
 
 A small platform that tests a new ML model on live traffic before it replaces the old one. It sends the new model a little traffic at a time, watches the numbers, and rolls back on its own if the model looks worse.
 
-[Dashboard demo](docs/demo.gif)
-
 ## The problem
 
 Say a food-delivery app has a model that predicts delivery time. The current model (`v1`) is off by about 2.5 minutes on average. A new model (`v2`) scored better on test data. Is it safe to switch everyone over?
