@@ -1,0 +1,10 @@
+min_slice_samples,scenario,should_rollback,rollback_%,wrong_decision_%,median_stage,median_windows,median_v2_req_exposed
+30,good,False,0.3,0.3,10.0,4.0,170.0
+30,silent,True,99.7,0.3,10.0,5.0,255.0
+30,bad,True,100.0,0.0,10.0,4.0,173.5
+60,good,False,0.0,0.0,,,
+60,silent,True,98.3,1.7,50.0,9.0,1178.0
+60,bad,True,100.0,0.0,10.0,4.0,175.5
+100,good,False,0.0,0.0,,,
+100,silent,True,92.3,7.7,100.0,9.0,1900.0
+100,bad,True,100.0,0.0,10.0,4.0,179.0

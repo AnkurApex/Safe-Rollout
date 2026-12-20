@@ -1,0 +1,15 @@
+mlflow==3.18.2
+scikit-learn
+pandas
+numpy
+scipy
+fastapi
+uvicorn
+pydantic
+requests
+pyyaml
+streamlit
+pytest
+httpx
+locust
+

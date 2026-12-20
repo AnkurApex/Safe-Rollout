@@ -1,0 +1,1 @@
+{"columns": ["distance_km", "prep_time_min", "traffic_level", "is_rain", "items", "hour"], "data": [[5.88, 8.9, 0, 0, 1, 15], [11.98, 9.6, 0, 0, 6, 10], [8.76, 13.9, 0, 0, 5, 10]]}

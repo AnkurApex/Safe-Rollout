@@ -1,0 +1,44 @@
+x-app: &app
+  build: .
+  working_dir: /work
+  volumes:
+    - work:/work
+  environment:
+    API_URL: http://router:8000
+    URL: http://router:8000
+    CANDIDATE_ALIAS: ${CANDIDATE_ALIAS:-candidate}
+
+services:
+  trainer:
+    <<: *app
+    command: sh -c "mkdir -p data && python /app/models/make_data.py && python /app/models/train.py && python /app/models/add_silent.py"
+
+  router:
+    <<: *app
+    command: uvicorn router.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+
+  controller:
+    <<: *app
+    command: python -m engine.controller
+    restart: on-failure
+    depends_on: [router]
+
+  dashboard:
+    <<: *app
+    command: streamlit run /app/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    depends_on: [router]
+
+  simulator:
+    <<: *app
+    command: python /app/simulator/traffic.py --n 20000 --delay 0.005 --label-delay 5
+    profiles: ["demo"]
+    depends_on: [router]
+
+volumes:
+  work:
+

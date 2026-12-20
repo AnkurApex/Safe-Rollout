@@ -1,0 +1,18 @@
+stages: [10, 25, 50, 100]      # % of traffic to v2, in order
+min_samples: 100               # chosen from experiment sweep
+confirm_windows: 2             # a verdict must repeat this many checks in a row
+check_every_seconds: 3
+
+max_error_increase_pct: 10     # rollback if v2 error is >10% worse than v1
+max_p95_latency_increase_pct: 20
+min_latency_gap_ms: 5          # ignore latency differences smaller than this (noise)
+max_mean_disagreement_min: 5   # proxy guard when labels are missing or late
+
+require_labels: true           # only real labels can PROMOTE; proxies can still ROLL BACK
+max_psi: 0.25                  # distribution shift limit (0.1 small, 0.25 large)
+min_slice_samples: 30
+max_slice_error_increase_pct: 20
+slices:
+  - {name: rain,          column: is_rain,       op: "==", value: 1}
+  - {name: heavy_traffic, column: traffic_level, op: "==", value: 2}
+  - {name: long_distance, column: distance_km,   op: ">=", value: 8}
